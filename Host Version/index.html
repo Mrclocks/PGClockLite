@@ -249,6 +249,11 @@
       margin-bottom: 22px;
     }
 
+    .profile-id {
+      flex: 1;
+      min-width: 0;
+    }
+
     .user-label,
     .meter-label {
       margin: 0;
@@ -281,6 +286,7 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      flex-shrink: 0;
       padding: 0 14px;
       border-radius: 999px;
       background: rgba(74, 222, 128, 0.12);
@@ -335,7 +341,7 @@
       line-height: 1.2;
       font-weight: 820;
       letter-spacing: -0.04em;
-      text-align: left;
+      text-align: right;
       direction: rtl;
     }
 
@@ -376,6 +382,11 @@
       transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
+    .meter .progress-fill.is-empty {
+      min-width: 0;
+      box-shadow: none;
+    }
+
     .progress-label {
       position: absolute;
       inset: 0;
@@ -390,7 +401,7 @@
       pointer-events: none;
     }
 
-    .time-meter .progress-fill {
+    .time-meter .progress-fill:not(.is-empty) {
       background: linear-gradient(90deg, #ef4444, #f97316);
       box-shadow: 0 0 26px rgba(249, 115, 22, 0.24);
     }
@@ -888,10 +899,6 @@
         padding: 20px;
       }
 
-      .meters {
-        grid-template-columns: 1fr;
-      }
-
       .row-actions {
         gap: 5px;
       }
@@ -925,7 +932,7 @@
 
       <section class="card profile">
         <div class="profile-head">
-          <div>
+          <div class="profile-id">
             <p class="user-label">نام کاربر</p>
             <h1 class="username" id="f-username">—</h1>
           </div>
@@ -933,7 +940,7 @@
         </div>
 
         <div class="meters">
-          <article class="meter data-meter">
+          <article class="meter">
             <div class="meter-top">
               <div>
                 <p class="meter-label">حجم باقیمانده</p>
@@ -1019,7 +1026,7 @@
   var SVG_LINK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>';
   var SVG_STACK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>';
   var SVG_NETWORK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.3 2.5 3.5 5.5 3.5 9S14.3 18.5 12 21"/><path d="M12 3C9.7 5.5 8.5 8.5 8.5 12S9.7 18.5 12 21"/></svg>';
-  var SVG_QR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h6v6H4z"/><path d="M14 4h6v6h-6z"/><path d="M4 14h6v6H4z"/><path d="M14 14h2v2h-2z"/><path d="M18 14h2v2h-2z"/><path d="M14 18h2v2h-2z"/><path d="M18 18h2v-2h-2z"/></svg>';
+  var SVG_QR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h6v6H4z"/><path d="M14 4h6v6h-6z"/><path d="M4 14h6v6H4z"/><path d="M14 14h2v2h-2z"/><path d="M18 14h2v2h-2z"/><path d="M14 18h2v2h-2z"/><path d="M18 18h2v2h-2z"/></svg>';
   var SVG_DOWNLOAD = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>';
   var SVG_CHEV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
   var SVG_APPLE = '<svg class="apple-glyph" viewBox="5 3 16 17" fill="currentColor" aria-hidden="true"><path d="M16.9 12.1c0-1.8 1.5-2.7 1.6-2.8-.9-1.2-2.2-1.4-2.6-1.4-1.1-.1-2.1.6-2.7.6-.6 0-1.4-.6-2.3-.6-1.2 0-2.4.7-3 1.8-1.3 2.2-.3 5.5.9 7.3.6.9 1.4 1.9 2.4 1.9.9 0 1.3-.6 2.4-.6s1.4.6 2.4.6 1.7-.9 2.3-1.8c.7-1 1-2.1 1-2.1-.1 0-2.4-.9-2.4-2.9zM15.2 6.7c.5-.6.8-1.4.8-2.2-.8 0-1.6.5-2.1 1.1-.5.5-.9 1.3-.8 2.1.8.1 1.6-.4 2.1-1z"/></svg>';
@@ -1043,6 +1050,30 @@
     if (!btn) return;
     btn.classList.add('copied');
     setTimeout(function () { btn.classList.remove('copied'); }, 1000);
+  }
+
+  // localStorage can be blocked or full; the page must work without it.
+  function storageGet(key) {
+    try { return localStorage.getItem(key); } catch (e) { return null; }
+  }
+
+  function storageSet(key, value) {
+    try { localStorage.setItem(key, value); } catch (e) {}
+  }
+
+  // Links come from the panel or its headers; never render script URLs.
+  function safeUrl(url) {
+    var value = String(url || '').trim();
+    var scheme = value.replace(/[\u0000-\u0020]/g, '').toLowerCase();
+    return /^(?:javascript|data|vbscript):/.test(scheme) ? '' : value;
+  }
+
+  // Keeps the page behind an open dialog from scrolling (without a layout shift).
+  function lockScroll(on) {
+    var root = document.documentElement;
+    var gap = window.innerWidth - root.clientWidth;
+    root.style.paddingRight = on && gap > 0 ? gap + 'px' : '';
+    root.style.overflow = on ? 'hidden' : '';
   }
 
   function setError(msg) {
@@ -1248,20 +1279,15 @@
   }
 
   function detectFromCurrentUrl() {
-    var fromHref = parseTokenInput(window.location.href);
-    if (fromHref && fromHref.token) return resolveContext(fromHref.panel || '', fromHref);
+    var parsed = parseTokenInput(window.location.href);
+    var ctx = parsed && parsed.token ? resolveContext(parsed.panel || '', parsed) : null;
+    // A link must not be able to show another server's content on this domain.
+    if (ctx && /^https?:$/.test(window.location.protocol) && !sameOrigin(ctx.panel)) return null;
+    return ctx;
+  }
 
-    var fromHash = parseTokenInput(window.location.hash.replace(/^#/, ''));
-    if (fromHash && fromHash.token) return resolveContext(fromHash.panel || '', fromHash);
-
-    var params = new URLSearchParams(window.location.search);
-    var panelParam = params.get('panel') || params.get('panel_url') || params.get('base_url') || window.location.origin;
-    var keys = ['token', 'sub', 'sub_token', 'subscription', 'subscription_token'];
-    for (var i = 0; i < keys.length; i++) {
-      var q = params.get(keys[i]);
-      if (q) return resolveContext(panelParam, q);
-    }
-    return null;
+  function sameOrigin(url) {
+    try { return new URL(url).origin === window.location.origin; } catch (e) { return false; }
   }
 
   function cacheKey(ctx) {
@@ -1357,19 +1383,13 @@
 
   function fetchApps(ctx) {
     return fetchWithTimeout(ctx.appsUrl, { credentials: 'same-origin', headers: { Accept: 'application/json' } }, 8000, 'Apps timeout')
-      .then(function (res) { return res.ok ? res.json() : []; })
-      .catch(function () { return []; });
+      .then(function (res) { return res.ok ? res.json() : null; })
+      .then(function (apps) { return Array.isArray(apps) ? apps : null; })
+      .catch(function () { return null; });
   }
 
   function linkType(raw) {
-    var low = raw.toLowerCase();
-    if (low.indexOf('vless://') === 0) return 'vless';
-    if (low.indexOf('vmess://') === 0) return 'vmess';
-    if (low.indexOf('trojan://') === 0) return 'trojan';
-    if (low.indexOf('wireguard://') === 0) return 'wireguard';
-    if (low.indexOf('hysteria') === 0) return 'hysteria';
-    if (low.indexOf('ss://') === 0 || low.indexOf('shadowsocks') === 0) return 'shadowsocks';
-    return 'proxy';
+    return linkLabel(raw).toLowerCase();
   }
 
   function fetchLinks(ctx) {
@@ -1403,7 +1423,7 @@
 
   function renderAnnounce(headers) {
     var msg = decodeAnnounce(headers.announce);
-    var url = headers['announce-url'];
+    var url = safeUrl(headers['announce-url']);
     var box = $('announce');
     if (!msg && !url) {
       box.innerHTML = '';
@@ -1418,6 +1438,11 @@
     show(box, true);
   }
 
+  function setProgress(el, percent) {
+    el.style.setProperty('--p', percent + '%');
+    el.classList.toggle('is-empty', percent <= 0);
+  }
+
   function trafficPercent(user) {
     var limit = Number(user && user.data_limit);
     if (!isFinite(limit) || limit <= 0) return 100;
@@ -1425,8 +1450,19 @@
     return clamp((Math.max(0, limit - used) / limit) * 100, 0, 100);
   }
 
+  // End of the service, or null when it is unlimited or has not started yet.
+  // on_hold_timeout is only the activation deadline; it counts when no duration is set.
+  function serviceEnd(user, status) {
+    if (status !== 'on_hold') return timestampFromValue(user.expire);
+    return user.on_hold_expire_duration ? null : timestampFromValue(user.on_hold_timeout || user.expire);
+  }
+
+  function holdDuration(user, status) {
+    return status === 'on_hold' && user.on_hold_expire_duration ? Number(user.on_hold_expire_duration) * 1000 : 0;
+  }
+
   function timePercent(user, status) {
-    var end = timestampFromValue(status === 'on_hold' && user.on_hold_timeout ? user.on_hold_timeout : user.expire);
+    var end = serviceEnd(user, status);
     if (!end) return 100;
     var now = Date.now();
     if (now >= end) return 0;
@@ -1441,13 +1477,12 @@
   }
 
   function totalTimeText(user, status) {
-    if (status === 'on_hold' && user.on_hold_expire_duration) {
-      return formatTotalDaysFromMs(Number(user.on_hold_expire_duration) * 1000);
-    }
-
-    var end = timestampFromValue(status === 'on_hold' && user.on_hold_timeout ? user.on_hold_timeout : user.expire);
+    var hold = holdDuration(user, status);
+    if (hold) return formatTotalDaysFromMs(hold);
+    var end = serviceEnd(user, status);
+    if (!end) return 'نامحدود';
     var start = timestampFromValue(user.created_at);
-    if (!end || !start || start >= end) return 'نامحدود';
+    if (!start || start >= end) return '—';
     return formatTotalDaysFromMs(end - start);
   }
 
@@ -1460,14 +1495,9 @@
     var hasLimit = isFinite(limit) && limit > 0;
     var dataRemain = hasLimit ? Math.max(0, limit - used) : null;
     var dataPercent = trafficPercent(user);
-    var timeValue = status === 'on_hold' && user.on_hold_timeout ? user.on_hold_timeout : user.expire;
-    var timeText;
 
-    if (status === 'on_hold' && !user.on_hold_timeout && user.on_hold_expire_duration) {
-      timeText = toPersianDigits(Math.floor(user.on_hold_expire_duration / 86400)) + ' روز';
-    } else {
-      timeText = formatRemainingDays(timeValue);
-    }
+    var hold = holdDuration(user, status);
+    var timeText = hold ? formatTotalDaysFromMs(hold) : formatRemainingDays(serviceEnd(user, status));
 
     $('f-username').textContent = name;
     document.title = name && name !== '—' ? name : 'اشتراک';
@@ -1477,38 +1507,44 @@
 
     $('f-data-remain').textContent = hasLimit ? formatBytes(dataRemain) : 'نامحدود';
     $('f-data-percent').textContent = hasLimit ? 'حجم کل ' + formatBytes(limit) : 'حجم کل نامحدود';
-    $('data-fill').style.setProperty('--p', dataPercent + '%');
+    setProgress($('data-fill'), dataPercent);
     $('data-progress-label').textContent = formatPercent(dataPercent);
 
     var remainingTimePercent = timePercent(user, status);
     $('f-time-remain').textContent = timeText;
     $('f-time-percent').textContent = 'زمان کل ' + totalTimeText(user, status);
-    $('time-fill').style.setProperty('--p', remainingTimePercent + '%');
+    setProgress($('time-fill'), remainingTimePercent);
     $('time-progress-label').textContent = formatPercent(remainingTimePercent);
   }
 
+  function copyWithSelection(text) {
+    var ta = document.createElement('textarea');
+    var ok = false;
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0;font-size:16px;';
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, ta.value.length);
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    return ok;
+  }
+
   function copyText(text, btn) {
-    var done = function () {
+    function done() {
       toast('کپی شد');
-      flash(btn);
-    };
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      return navigator.clipboard.writeText(text).then(done);
+      if (btn) flash(btn);
     }
-    return new Promise(function (resolve, reject) {
-      var ta = document.createElement('textarea');
-      ta.value = text;
-      document.body.appendChild(ta);
-      ta.select();
-      try {
-        document.execCommand('copy');
-        done();
-        resolve();
-      } catch (e) {
-        reject(e);
-      }
-      document.body.removeChild(ta);
-    });
+    function fallback() {
+      if (copyWithSelection(text)) done();
+      else toast('کپی انجام نشد');
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).then(done, fallback);
+    }
+    fallback();
+    return Promise.resolve();
   }
 
   function loadQRCode() {
@@ -1519,7 +1555,11 @@
       script.src = QR_LIBRARY_URL;
       script.async = true;
       script.onload = resolve;
-      script.onerror = function () { reject(new Error('QR library failed to load')); };
+      script.onerror = function () {
+        qrLibPromise = null;
+        script.remove();
+        reject(new Error('QR library failed to load'));
+      };
       document.head.appendChild(script);
     });
     return qrLibPromise;
@@ -1533,8 +1573,10 @@
     canvas.innerHTML = '<span class="qr-loading">در حال ساخت QR</span>';
     modal.classList.add('show');
     modal.setAttribute('aria-hidden', 'false');
+    lockScroll(true);
 
     loadQRCode().then(function () {
+      if (!modal.classList.contains('show')) return;
       canvas.innerHTML = '';
       try {
         new QRCode(canvas, {
@@ -1559,12 +1601,13 @@
     var modal = $('qr-modal');
     modal.classList.remove('show');
     modal.setAttribute('aria-hidden', 'true');
+    lockScroll(false);
     $('qr-canvas').innerHTML = '';
   }
 
   function safeDecode(value) {
     if (!value) return '';
-    try { return decodeURIComponent(String(value).replace(/\+/g, '%20')); }
+    try { return decodeURIComponent(String(value)); }
     catch (e) { return String(value); }
   }
 
@@ -1600,7 +1643,7 @@
       if (hashName) return hashName;
       var params = url.searchParams;
       var paramName = params.get('name') || params.get('remark') || params.get('remarks') || params.get('tag');
-      if (paramName) return safeDecode(paramName).trim();
+      if (paramName) return paramName.trim();
     } catch (e) {}
 
     var hashIndex = raw.indexOf('#');
@@ -1614,7 +1657,7 @@
     if (low.indexOf('vmess://') === 0) return 'VMess';
     if (low.indexOf('trojan://') === 0) return 'Trojan';
     if (low.indexOf('wireguard://') === 0) return 'WireGuard';
-    if (low.indexOf('hysteria') === 0) return 'Hysteria';
+    if (low.indexOf('hysteria') === 0 || low.indexOf('hy2://') === 0) return 'Hysteria';
     if (low.indexOf('ss://') === 0 || low.indexOf('shadowsocks') === 0) return 'Shadowsocks';
     return 'Proxy';
   }
@@ -1787,7 +1830,7 @@
         qrBtn.addEventListener('click', function (e) {
           e.stopPropagation();
           var payload = rowPayload();
-          openQrModal(payload.text, payload.title);
+          openQrModal((linkType(payload.text) === 'wireguard' && wireGuardConf(payload.text)) || payload.text, payload.title);
         });
       }
       if (downloadBtn) {
@@ -1918,14 +1961,32 @@
     return '<span class="app-icon"><img src="' + escapeAttr(src) + '" alt="' + escapeAttr((app && app.name) || 'اپلیکیشن') + '" loading="lazy" onerror="this.remove();">' + fallback + '</span>';
   }
 
+  function isPersianLang(value) {
+    var lang = String(value || '').trim().toLowerCase().replace(/_/g, '-');
+    return lang === 'fa' || lang === 'fa-ir' || lang === 'persian' || lang === 'farsi';
+  }
+
+  // Persian (or untagged) links; all links when the panel has no Persian one.
+  function visibleDownloadLinks(app) {
+    var all = (Array.isArray(app.download_links) ? app.download_links : []).filter(function (d) {
+      return d && safeUrl(d.url);
+    });
+    var persian = all.filter(function (d) {
+      var lang = d.language != null ? d.language : d.lang;
+      return lang == null || String(lang).trim() === '' || isPersianLang(lang);
+    });
+    return persian.length ? persian : all;
+  }
+
   function appCardHtml(app) {
-    var dlList = app.download_links || [];
+    var dlList = visibleDownloadLinks(app);
     var desc = appDescription(app);
     var icon = appIconHtml(app);
     var dls = dlList.map(function (d) {
-      return '<a class="dl" href="' + escapeAttr(d.url) + '" target="_blank" rel="noopener">' + escapeHtml(d.name || 'دانلود') + '</a>';
+      return '<a class="dl" href="' + escapeAttr(safeUrl(d.url)) + '" target="_blank" rel="noopener">' + escapeHtml(d.name || 'دانلود') + '</a>';
     }).join('');
-    var imp = app.import_url ? '<a class="im" href="' + escapeAttr(app.import_url) + '" target="_blank" rel="noopener">افزودن اشتراک</a>' : '';
+    var importUrl = safeUrl(app.import_url);
+    var imp = importUrl ? '<a class="im" href="' + escapeAttr(importUrl) + '" target="_blank" rel="noopener">افزودن اشتراک</a>' : '';
     var dlCount = Math.min(dlList.length, 2);
     return '<div class="app-card">' +
       '<div class="app-top">' + icon +
@@ -1959,6 +2020,9 @@
     return ordered;
   }
 
+  // Platform the visitor opened ('' = closed all, null = not touched yet).
+  var openPlatform = null;
+
   function renderApps(apps) {
     if (!apps || !apps.length) {
       $('apps-list').innerHTML = '<div class="empty">اپلیکیشنی از پنل دریافت نشد.</div>';
@@ -1970,8 +2034,9 @@
     var groups = groupAppsByPlatform(apps);
     var keys = orderedPlatformKeys(groups, currentPlatform);
     var defaultOpen = groups[currentPlatform] ? currentPlatform : keys[0];
+    if (openPlatform === '' || (openPlatform && groups[openPlatform])) defaultOpen = openPlatform;
 
-    $('apps-list').innerHTML = '<div class="platform-list">' + keys.map(function (key) {
+    $('apps-list').innerHTML = keys.map(function (key) {
       var isCurrent = key === currentPlatform && !!groups[currentPlatform];
       var isOpen = key === defaultOpen;
       var appCount = groups[key].length;
@@ -1989,7 +2054,7 @@
         '</button>' +
         '<div class="platform-content">' + groups[key].map(appCardHtml).join('') + '</div>' +
       '</section>';
-    }).join('') + '</div>';
+    }).join('');
 
     $('apps-list').querySelectorAll('.platform-toggle').forEach(function (btn) {
       btn.addEventListener('click', function () {
@@ -2000,6 +2065,7 @@
           var otherBtn = other.querySelector('.platform-toggle');
           if (otherBtn) otherBtn.setAttribute('aria-expanded', 'false');
         });
+        openPlatform = willOpen ? item.getAttribute('data-platform') : '';
         if (willOpen) {
           item.classList.add('open');
           btn.setAttribute('aria-expanded', 'true');
@@ -2011,6 +2077,7 @@
 
   function loadAll(ctx) {
     setError('');
+    openPlatform = null;
     currentCtx = ctx;
     var cached = readPageCache(ctx);
     var hasCache = cached && cached.user;
@@ -2036,7 +2103,7 @@
       links: hasCache ? (cached.links || []) : [],
       apps: hasCache ? (cached.apps || []) : []
     };
-    var infoError = null;
+    var infoLoaded = false;
 
     var infoPromise = fetchInfo(ctx)
       .then(function (info) {
@@ -2044,20 +2111,22 @@
         pageData.headers = info.headers || {};
         renderUser(pageData.user);
         renderAnnounce(pageData.headers);
-        localStorage.setItem(LS_PANEL, ctx.panel);
-        localStorage.setItem(LS_TOKEN, ctx.subUrl);
+        infoLoaded = true;
+        storageSet(LS_PANEL, ctx.panel);
+        storageSet(LS_TOKEN, ctx.subUrl);
         hideLoading();
         showMain();
       })
       .catch(function (err) {
-        infoError = err;
         hideLoading();
         if (!hasCache) {
           $('main').classList.remove('visible');
           showLogin();
-          var msg = (infoError && infoError.message) || 'خطا در دریافت اطلاعات';
+          var msg = (err && err.message) || 'خطا در دریافت اطلاعات';
           if (window.location.protocol === 'file:') msg += ' — فایل را روی همان دامنه پنل میزبانی کنید.';
           setError(msg);
+        } else {
+          toast('به‌روزرسانی نشد؛ اطلاعات قبلی');
         }
       });
 
@@ -2071,13 +2140,14 @@
 
     var appsPromise = fetchApps(ctx)
       .then(function (apps) {
-        pageData.apps = apps || [];
+        if (apps === null) return;
+        pageData.apps = apps;
         renderApps(pageData.apps);
       })
       .catch(function () { return []; });
 
     Promise.all([infoPromise, linksPromise, appsPromise]).then(function () {
-      if (pageData.user) writePageCache(ctx, pageData);
+      if (infoLoaded) writePageCache(ctx, pageData);
     });
   }
 
@@ -2110,8 +2180,8 @@
 
   (function init() {
     cleanupPageCache();
-    var savedPanel = localStorage.getItem(LS_PANEL);
-    var savedToken = localStorage.getItem(LS_TOKEN);
+    var savedPanel = storageGet(LS_PANEL);
+    var savedToken = storageGet(LS_TOKEN);
     if (savedPanel) $('panel-url').value = savedPanel;
     if (savedToken) $('sub-token').value = savedToken;
 
